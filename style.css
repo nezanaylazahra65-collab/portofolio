@@ -1,0 +1,36 @@
+:root{--paper:#fbfcfd;--ink:#14213d;--muted:#55627a;--line:#d5dbe5;--accent:#1f5f8b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3",system-ui,sans-serif}
+.page{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,42rem);gap:5rem;justify-content:center;padding:0 2rem}
+.identity{position:sticky;top:0;align-self:start;height:100vh;padding:5rem 0 2rem;border-right:1px solid var(--line);padding-right:2rem;overflow:auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:2.6rem;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.6rem;font-weight:400;padding-bottom:.6rem;border-bottom:2px solid var(--ink);margin-bottom:1.25rem}
+h3{font-size:1.15rem;font-weight:600}
+.role{color:var(--muted);margin:.75rem 0 2.5rem}
+nav{display:grid;gap:.4rem}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:5rem 0}
+section{margin-bottom:4.5rem;scroll-margin-top:2rem}
+.lead{font:400 1.3rem/1.6 "Source Serif 4",Georgia,serif;margin:0}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.rows .meta{color:var(--muted)}
+.rows p{margin:.25rem 0 0;overflow-wrap:anywhere}
+form{display:grid;gap:1rem;max-width:30rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,textarea{font:inherit;color:inherit;padding:.6rem .75rem;border:1px solid #8a94a8;border-radius:3px;background:#fff;width:100%}
+button{justify-self:start;font:600 1rem "Source Sans 3",system-ui,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:3px;padding:.7rem 1.4rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#status{margin:0 0 2rem;border-left:3px solid var(--accent);padding-left:1rem;color:var(--muted)}
+@media(max-width:800px){
+  .page{display:block;padding:0 1rem}
+  .identity{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:2.5rem 0 1.5rem}
+  nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+  .role{margin-bottom:1.25rem}
+  main{padding:2.5rem 0}
+  .rows li{grid-template-columns:1fr;gap:.25rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
