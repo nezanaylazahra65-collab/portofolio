@@ -1,12 +1,23 @@
 const SUPABASE_URL = "https://flxpegpveklezqhglwwx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9dymCfBV0-Sz-0xGoWvyAQ_rJ83-tuK";
-// Data contoh: tampil selama URL dan key belum diisi.
+// Teks bawaan: tampil jika Supabase belum diatur atau tabelnya kosong.
 const contoh = {
   profile: { nama: "Nama Lengkap", profesi: "Mahasiswa / Web Developer",
     ringkasan: "Tuliskan ringkasan singkat tentang diri Anda, bidang yang diminati, dan tujuan karier." },
-  experiences: [{ periode: "2024 - sekarang", judul: "Program Studi", tempat: "Nama Universitas", deskripsi: "Mata kuliah atau kegiatan yang relevan." }],
-  skills: [{ kategori: "Pemrograman", daftar: "HTML, CSS, JavaScript" }, { kategori: "Alat", daftar: "Git, GitHub, Supabase, Vercel" }],
-  projects: [{ tahun: "2026", judul: "Website Portofolio", deskripsi: "Website pribadi dengan data dari Supabase, di-deploy di Vercel.", tautan: "" }],
+  experiences: [
+    { periode: "Saat ini", judul: "🎓 Mahasiswa Sistem Informasi", tempat: "Program Studi Sistem Informasi", deskripsi: "Mempelajari bagaimana teknologi membantu mengelola data dan proses dalam organisasi." },
+    { periode: "Saat ini", judul: "🌱 Belajar Web Developer", tempat: "Belajar mandiri lewat praktik", deskripsi: "Membangun website dengan HTML, CSS, dan JavaScript, lalu mengonlinekannya." },
+  ],
+  skills: [
+    { kategori: "Pemrograman web", daftar: "HTML, CSS, JavaScript" },
+    { kategori: "Basis data", daftar: "Supabase, dasar pengelolaan data" },
+    { kategori: "Sistem informasi", daftar: "Analisis kebutuhan dan alur sistem" },
+    { kategori: "Alat", daftar: "VS Code, Git, GitHub, Vercel" },
+  ],
+  projects: [
+    { tahun: "2026", judul: "🌐 Website Portofolio", deskripsi: "Website pribadi dengan data dari Supabase, di-deploy di Vercel.", tautan: "" },
+    { tahun: "Berikutnya", judul: "🚀 Proyek selanjutnya", deskripsi: "Sedang belajar dan menyiapkan karya baru. Nantikan, ya!", tautan: "" },
+  ],
 };
 
 const db = SUPABASE_URL && SUPABASE_KEY && window.supabase
@@ -44,7 +55,7 @@ function render(data) {
   fill("experiences", data.experiences.map((x) => row(x.periode, x.judul, x.tempat, x.deskripsi)));
   fill("skills", data.skills.map((x, i) => {
     const li = el("li");
-    const icon = el("span", ["💻", "⚡", "📱", "📊"][i % 4], "badge");
+    const icon = el("span", ["💻", "🗄️", "🧩", "🛠️"][i % 4], "badge");
     icon.setAttribute("aria-hidden", "true");
     li.append(icon, el("h3", x.kategori), el("p", x.daftar));
     return li;
@@ -77,7 +88,14 @@ async function load() {
     return;
   }
   const [profile, experiences, skills, projects] = results.map((r) => r.data);
-  render({ profile, experiences, skills, projects });
+  // Tabel yang masih kosong di Supabase diisi dengan teks bawaan di atas.
+  const isi = (rows, bawaan) => (rows.length ? rows : bawaan);
+  render({
+    profile,
+    experiences: isi(experiences, contoh.experiences),
+    skills: isi(skills, contoh.skills),
+    projects: isi(projects, contoh.projects),
+  });
 }
 
 document.getElementById("contact").addEventListener("submit", async (e) => {
