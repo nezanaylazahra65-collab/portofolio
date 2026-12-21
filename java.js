@@ -1,8 +1,5 @@
-// Isi dengan data proyek Supabase Anda.
-// Gunakan HANYA Publishable key, jangan secret / service_role key.
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
-
+const SUPABASE_URL = "https://flxpegpveklezqhglwwx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9dymCfBV0-Sz-0xGoWvyAQ_rJ83-tuK";
 // Data contoh: tampil selama URL dan key belum diisi.
 const contoh = {
   profile: { nama: "Nama Lengkap", profesi: "Mahasiswa / Web Developer",
