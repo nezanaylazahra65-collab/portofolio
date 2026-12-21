@@ -4,23 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portofolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="identity">
-      <h1 data-field="nama"></h1>
-      <p class="role" data-field="profesi"></p>
-      <nav aria-label="Bagian halaman">
-        <a href="#tentang">Tentang</a>
-        <a href="#pengalaman">Pendidikan dan pengalaman</a>
-        <a href="#keahlian">Keahlian</a>
-        <a href="#proyek">Proyek</a>
-        <a href="#kontak">Kontak</a>
-      </nav>
-    </header>
+  <header class="bar">
+    <a class="brand" href="#beranda" data-field="nama"></a>
+    <nav id="menu" aria-label="Menu utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button type="button" id="theme" class="icon" aria-label="Ganti mode terang atau gelap">◐</button>
+    <button type="button" id="burger" class="icon" aria-label="Buka menu" aria-controls="menu" aria-expanded="false">☰</button>
+  </header>
     <main>
+      <div id="beranda" class="hero">
+        <div>
+          <p class="hello">Selamat datang</p>
+          <h1>Halo, saya <span data-field="nama"></span></h1>
+          <p class="role" data-field="profesi"></p>
+          <a class="btn" href="#proyek">Lihat proyek</a>
+          <a class="btn ghost" href="#kontak">Hubungi saya</a>
+        </div>
+        <img class="photo" src="foto.jpg" alt="Foto profil" onerror="this.remove()">
+      </div>
       <p id="status" role="status" hidden></p>
       <section id="tentang">
         <h2>Tentang</h2>
@@ -32,11 +42,11 @@
       </section>
       <section id="keahlian">
         <h2>Keahlian</h2>
-        <ul id="skills" class="rows"></ul>
+        <ul id="skills" class="cards"></ul>
       </section>
       <section id="proyek">
         <h2>Proyek</h2>
-        <ul id="projects" class="rows"></ul>
+        <ul id="projects" class="cards"></ul>
       </section>
       <section id="kontak">
         <h2>Kontak</h2>
@@ -50,7 +60,7 @@
         </form>
       </section>
     </main>
-  </div>
+  <footer>© <span id="year"></span> <span data-field="nama"></span>. <a href="#beranda">Kembali ke atas</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="java.js"></script>
 </body>

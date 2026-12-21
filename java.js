@@ -42,9 +42,11 @@ function render(data) {
   if (p.nama) document.title = `${p.nama} | Portofolio`;
   const fill = (id, items) => document.getElementById(id).replaceChildren(...items);
   fill("experiences", data.experiences.map((x) => row(x.periode, x.judul, x.tempat, x.deskripsi)));
-  fill("skills", data.skills.map((x) => {
+  fill("skills", data.skills.map((x, i) => {
     const li = el("li");
-    li.append(el("h3", x.kategori), el("span", x.daftar));
+    const icon = el("span", ["💻", "⚡", "📱", "📊"][i % 4], "badge");
+    icon.setAttribute("aria-hidden", "true");
+    li.append(icon, el("h3", x.kategori), el("p", x.daftar));
     return li;
   }));
   fill("projects", data.projects.map((x) => row(x.tahun, x.judul, x.deskripsi, link(x.tautan))));
@@ -99,5 +101,19 @@ document.getElementById("contact").addEventListener("submit", async (e) => {
   form.reset();
   out.textContent = "Pesan terkirim. Terima kasih.";
 });
+
+// Mode terang/gelap dan menu ponsel.
+const root = document.documentElement;
+const dark = () => (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
+document.getElementById("theme").addEventListener("click", () => {
+  root.dataset.theme = dark() ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+});
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+const toggle = (open) => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => toggle(!menu.classList.contains("open")));
+menu.addEventListener("click", () => toggle(false));
+document.getElementById("year").textContent = new Date().getFullYear();
 
 load();

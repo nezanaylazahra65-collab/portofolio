@@ -1,41 +1,50 @@
-:root{--paper:#fbf5f8;--ink:#24143f;--muted:#655a78;--line:#eadfe8;--accent:#c2255c;--soft:#ffdbe8}
+:root{--bg:#f7f8fc;--card:#fff;--ink:#141a33;--muted:#59617d;--line:#e1e4f0;--accent:#4448d8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1224;--card:#171c34;--ink:#eef0fb;--muted:#a9b0cc;--line:#2a3152;--accent:#8f93ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1224;--card:#171c34;--ink:#eef0fb;--muted:#a9b0cc;--line:#2a3152;--accent:#8f93ff;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3",system-ui,sans-serif}
-.page{display:grid;grid-template-columns:20rem minmax(0,1fr);min-height:100vh}
-.identity{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:4rem 2rem;color:#fff;background:linear-gradient(165deg,#24143f 45%,#8f1d55)}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}
-h1{font-size:2.8rem;font-weight:600;overflow-wrap:anywhere}
-h2{font-size:1.7rem;font-weight:600;margin-bottom:1.25rem}
-h2::after{content:"";display:block;width:3.5rem;height:5px;margin-top:.6rem;border-radius:5px;background:var(--accent)}
-h3{font-size:1.15rem;font-weight:600}
-.role{color:var(--soft);margin:.9rem 0 2.5rem}
-nav{display:grid;gap:.35rem}
-nav a{color:#fff;text-decoration:none;font-weight:600;padding:.45rem .9rem;border-radius:2rem}
-nav a:hover{background:#fff;color:var(--ink)}
-a{color:var(--accent);text-underline-offset:3px}
-:focus-visible{outline:3px solid #ff6b9d;outline-offset:2px}
-main{width:100%;max-width:52rem;margin:0 auto;padding:4rem 2rem}
-section{margin-bottom:4rem;scroll-margin-top:2rem}
-.lead{font:400 1.4rem/1.6 "Source Serif 4",Georgia,serif;margin:0;padding:1.75rem;background:var(--soft);border-radius:1.25rem}
-.rows{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
-.rows li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.25rem;padding:1.25rem 1.5rem;background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:.75rem}
-.rows li > *{min-width:0;overflow-wrap:anywhere}
-.rows .meta{color:var(--accent);font-weight:600}
-.rows p{margin:.25rem 0 0}
-form{display:grid;gap:1rem;max-width:32rem}
-label{display:grid;gap:.3rem;font-weight:600}
-input,textarea{font:inherit;color:inherit;width:100%;padding:.7rem .9rem;background:#fff;border:1px solid #9b8ca8;border-radius:.6rem}
-button{justify-self:start;font:600 1rem "Source Sans 3",system-ui,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:2rem;padding:.8rem 1.8rem;cursor:pointer}
-button:hover{background:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1rem;padding:.8rem max(1.25rem,calc((100% - 64rem)/2));background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:1.5rem}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);border-radius:.6rem;width:2.5rem;height:2.5rem;cursor:pointer;font-size:1.1rem}
+#burger{display:none}
+main,footer{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:3rem;min-height:calc(100vh - 5rem);padding:3rem 0}
+h1,h2,h3{line-height:1.2;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:2rem;font-weight:800;text-align:center;margin-bottom:2rem}
+h3{font-size:1.1rem}
+.hello{color:var(--accent);font-weight:700;margin:0 0 .5rem}
+.role{font-size:1.3rem;color:var(--muted);margin:1rem 0 2rem}
+.photo{width:min(19rem,70vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--accent)}
+.btn,button[type=submit]{display:inline-block;margin:0 .5rem .5rem 0;padding:.75rem 1.5rem;border:2px solid var(--accent);border-radius:.6rem;background:var(--accent);color:var(--bg);font:700 1rem "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
 button:disabled{opacity:.6;cursor:wait}
-#status{margin:0 0 2rem;border-left:3px solid var(--accent);padding-left:1rem;color:var(--muted)}
-@media(max-width:800px){
-  .page{display:block}
-  .identity{position:static;height:auto;padding:2.5rem 1.25rem 1.5rem}
-  .role{margin-bottom:1.25rem}
-  nav{display:flex;flex-wrap:wrap;margin-left:-.9rem}
-  main{padding:2.5rem 1.25rem}
+section{padding:4rem 0}
+.lead{max-width:44rem;margin:0 auto;text-align:center;font-size:1.2rem;color:var(--muted)}
+.rows,.cards{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
+.rows li,.cards li{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.5rem;min-width:0;overflow-wrap:anywhere}
+.rows li{display:grid;grid-template-columns:9rem 1fr;gap:1rem}
+.rows p,.cards p{margin:.4rem 0 0;color:var(--muted)}
+.meta{color:var(--accent);font-weight:700}
+.badge{display:block;font-size:2rem;margin-bottom:.5rem}
+#kontak{text-align:center}
+form{display:grid;gap:1rem;max-width:32rem;margin:0 auto;text-align:left}
+label{display:grid;gap:.3rem;font-weight:700}
+input,textarea{font:inherit;width:100%;padding:.7rem .9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.6rem}
+#status{margin:1rem 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:2rem;text-align:center;color:var(--muted)}
+@media(max-width:720px){
+  #burger{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.75rem;padding:1.25rem;background:var(--card);border-bottom:1px solid var(--line)}
+  nav.open{display:flex}
+  .hero{flex-direction:column-reverse;justify-content:center;text-align:center;gap:2rem}
   .rows li{grid-template-columns:1fr;gap:.25rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
